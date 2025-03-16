@@ -118,8 +118,6 @@ ls -lh data/bigBed_files/
 ls -lh data/bed_files/
 ```
 
-
-
 ### **4. Subtract Gene Coordinates and Identify Regulatory Elements**
 ```bash
 for tissue in stomach sigmoid_colon; do
@@ -127,7 +125,8 @@ for tissue in stomach sigmoid_colon; do
                       -b ~/ATAC-seq/annotation/gene_body_coordinates_filtered.bed \
                       > ~/ATAC-seq/analyses/peaks.analysis/peaks."$tissue".non_gene.bed
 done
-
+```
+```bash
 for tissue in stomach sigmoid_colon; do
     bedtools intersect -a ~/ATAC-seq/analyses/peaks.analysis/peaks."$tissue".non_gene.bed \
                        -b data/bed_files/ENCFF848EII.bed data/bed_files/ENCFF612PJZ.bed -u |
