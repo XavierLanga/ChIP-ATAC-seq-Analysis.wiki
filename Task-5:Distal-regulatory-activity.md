@@ -108,6 +108,12 @@ for file in $download_ids; do
     bigBedToBed data/bigBed_files/"$file".bigBed data/bed_files/"$file".bed
 done
 ```
+`mkdir -p results
+ls -lh data/bed_files/
+`
+
+
+
 ### **4. Subtract Gene Coordinates and Identify Regulatory Elements**
 ```bash
 for tissue in stomach sigmoid_colon; do
