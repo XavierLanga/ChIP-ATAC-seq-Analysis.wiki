@@ -102,12 +102,15 @@ ls -lh metadata.tsv
 ### **3. Download and Convert bigBed Files**
 ```bash
 mkdir -p data/bigBed_files
-download_ids=$(cut -f1 analyses/bigBed_peaks_ids_H3K27ac_H3K4me1.txt)
-for file in $download_ids; do
+cut -f1 analyses/bigBed_peaks_ids_H3K27ac_H3K4me1.txt | while read file; do
     wget -P data/bigBed_files "https://www.encodeproject.org/files/$file/@@download/$file.bigBed"
-    bigBedToBed data/bigBed_files/"$file".bigBed data/bed_files/"$file".bed
 done
 ```
+`mkdir -p data/bed_files
+for file in data/bigBed_files/*.bigBed; do
+    bigBedToBed "$file" data/bed_files/"$(basename "$file" .bigBed).bed"
+done`
+
 `mkdir -p results
 ls -lh data/bed_files/
 `
