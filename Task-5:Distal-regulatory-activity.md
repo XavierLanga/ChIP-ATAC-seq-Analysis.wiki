@@ -129,9 +129,8 @@ done
 ```bash
 for tissue in stomach sigmoid_colon; do
     bedtools intersect -a ~/ATAC-seq/analyses/peaks.analysis/peaks."$tissue".non_gene.bed \
-                       -b data/bed_files/ENCFF848EII.bed data/bed_files/ENCFF612PJZ.bed -u |
+                       -b data/bed_files/ENCFF612PJZ.bed -u |
     bedtools intersect -a - -b data/bed_files/ENCFF465AFR.bed -u > results/"$tissue"_distal_regulatory_elements.bed
-
 done
 ```
 
