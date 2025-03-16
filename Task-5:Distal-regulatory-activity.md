@@ -91,10 +91,10 @@ cd ~/epigenomics_uvic/regulatory_elements || exit 1
 
 ### **2. Download Metadata and Filter Peaks**
 ```bash
-wget -O metadata.tsv "https://www.encodeproject.org/metadata/?type=Experiment&assay_title=Histone+ChIP-seq&biosample_ontology.term_name=sigmoid+colon&biosample_>grep -E "H3K27ac|H3K4me1" metadata.tsv 
+wget -O metadata.tsv "https://www.encodeproject.org/metadata/?type=Experiment&assay_title=Histone+ChIP-seq&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach&status=released&files.file_type=bigBed+narrowPeak"
 ```
 ```bash
-grep "bigBed narrowPeak" | grep "GRCh38" |
+grep "bigBed narrowPeak" metadata.tsv | grep "GRCh38" |
 awk 'BEGIN{FS=OFS="\t"}{print $1,$11,$23}' | sort -k2,2 -k3,3 -u > analyses/bigBed_peaks_ids_H3K27ac_H3K4me1.txt
 ```
 
