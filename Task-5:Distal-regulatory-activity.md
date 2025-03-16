@@ -114,6 +114,7 @@ done
 ```
 ```bash
 mkdir -p results
+ls -lh data/bigBed_files/
 ls -lh data/bed_files/
 ```
 
