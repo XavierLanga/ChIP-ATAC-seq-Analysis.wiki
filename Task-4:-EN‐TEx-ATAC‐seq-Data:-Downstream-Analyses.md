@@ -132,16 +132,16 @@ head -n 5 annotations/gene_body_coordinates.bed`
         > analyses/peaks.analysis/"${tissue_file}"_non_gene.txt
 done < peaks_analysis/bigBed.peaks.ids.txt`
 
-`head -n 5 analyses/peaks.analysis/sigmoid_colon_promoter_intersections.txt
+`head -n 5 analyses/peaks.analysis/sigmoid_colon_promoter_intersections.txt`
 Result: 13609 peaks in promoter regions
 
-head -n 5 analyses/peaks.analysis/sigmoid_colon_non_gene.txt
+`head -n 5 analyses/peaks.analysis/sigmoid_colon_non_gene.txt`
 Result: 4297 peaks outside gene bodies
 
-head -n 5 analyses/peaks.analysis/stomach_promoter_intersections.txt
+`head -n 5 analyses/peaks.analysis/stomach_promoter_intersections.txt`
 Result: 13779 peaks in promoter regions
 
-head -n 5 analyses/peaks.analysis/stomach_non_gene.txt
+`head -n 5 analyses/peaks.analysis/stomach_non_gene.txt`
 Result: 4036 peaks outside gene bodies`
 
 ### INTERPRETATION
