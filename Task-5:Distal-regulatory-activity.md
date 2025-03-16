@@ -200,10 +200,16 @@ print("\t".join([selectedGene, str(selectedGeneStart), str(x)]))
 
 ```bash
 chmod +x ~/epigenomics_uvic/bin/get.distance.py
+```
+```bash
 python ~/epigenomics_uvic/bin/get.distance.py --input results/gene.starts.tsv --start 980000
+```
+```bash
 cat regulatory.elements.starts.tsv | while read element start; do
 python ~>     python ~/epigenomics_uvic/bin/get.distance.py --input results/gene.starts.tsv --start "$start"
 > done > regulatoryElements.genes.distances.tsv
+```
+```bash
 head regulatoryElements.genes.distances.tsv
 ```
 
