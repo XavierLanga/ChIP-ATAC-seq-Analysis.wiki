@@ -106,14 +106,16 @@ cut -f1 analyses/bigBed_peaks_ids_H3K27ac_H3K4me1.txt | while read file; do
     wget -P data/bigBed_files "https://www.encodeproject.org/files/$file/@@download/$file.bigBed"
 done
 ```
-`mkdir -p data/bed_files
+```bash
+mkdir -p data/bed_files
 for file in data/bigBed_files/*.bigBed; do
     bigBedToBed "$file" data/bed_files/"$(basename "$file" .bigBed).bed"
-done`
-
-`mkdir -p results
+done
+```
+```bash
+mkdir -p results
 ls -lh data/bed_files/
-`
+```
 
 
 
@@ -123,7 +125,6 @@ for tissue in stomach sigmoid_colon; do
     bedtools subtract -a ~/ATAC-seq/analyses/peaks.analysis/peaks."$tissue".bed \
                       -b ~/ATAC-seq/annotation/gene_body_coordinates_filtered.bed \
                       > ~/ATAC-seq/analyses/peaks.analysis/peaks."$tissue".non_gene.bed
-
 done
 
 for tissue in stomach sigmoid_colon; do
