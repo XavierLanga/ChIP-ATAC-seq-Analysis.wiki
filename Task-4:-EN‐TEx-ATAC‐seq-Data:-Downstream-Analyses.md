@@ -51,6 +51,57 @@ ENCFF762IFP     stomach
     wget -P bigBed_files "https://www.encodeproject.org/files/$file/@@download/$file.bigBed"
 done`
 
+### Verify Downloaded Files
+
+`ls -lh bigBed_files`
+
+### Convert bigBed to BED Format
+
+`cut -f1 peaks_analysis/bigBed.peaks.ids.txt | while read filename; do
+    bigBedToBed bigBed_files/"$filename".bigBed bed_files/"$filename".bed
+done`
+
+### Verify Conversion
+
+`ls -lh bed_files
+head -n 5 bed_files/ENCFF287UHP.bed
+head -n 5 bed_files/ENCFF762IFP.bed`
+
+### Verify MD5 Sums
+
+`awk 'BEGIN {FS="\t"; OFS="\t"} ($1!="File accession") {print $1, $46}' metadata.tsv > peaks_analysis/md5sum_reference.txt
+md5sum bigBed_files/*.bigBed > peaks_analysis/md5sum_downloaded.txt
+awk '{print $2, $1}' peaks_analysis/md5sum_downloaded.txt > peaks_analysis/md5sum_downloaded_fixed.txt
+sed 's|bigBed_files/||; s|\.bigBed||' peaks_analysis/md5sum_downloaded_fixed.txt > peaks_analysis/md5sum_downloaded_keys.txt
+join <(sort peaks_analysis/md5sum_reference.txt) <(sort peaks_analysis/md5sum_downloaded_keys.txt) > peaks_analysis/md5sum_comparison_results.txt
+`
+
+### Check if the MD5 Sums Match
+
+`head -n 5 peaks_analysis/md5sum_comparison_results.txt`
+
+## Intersection Analysis Using BEDTools
+
+### Generate Annotation Files. Download and Process GTF File
+
+`wget -P annotations "https://www.encodeproject.org/files/gencode.v24.primary_assembly.annotation/@@download/gencode.v24.primary_assembly.annotation.gtf.gz"
+gunzip annotations/gencode.v24.primary_assembly.annotation.gtf.gz`
+
+### Create Promoter Regions (±2000 bp around TSS)
+
+`awk '$3=="gene"' annotations/gencode.v24.primary_assembly.annotation.gtf | \
+grep -F "protein_coding" | \
+awk 'BEGIN {FS="\`
+
+
+
+
+
+
+
+
+### 
+
 
 
 
