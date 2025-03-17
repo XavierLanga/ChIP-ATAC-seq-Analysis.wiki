@@ -224,12 +224,29 @@ head regulatoryElements.genes.distances.tsv
 
 ### **8. Compute Statistics in R**
 ```R
+> # Read the file
+> data <- read.table("regulatoryElements.genes.distances.tsv", header = FALSE, sep = "\t")
+mns
+colnames(data) <- c("Gene", "GeneStart", "Distance")
+
+# Compute statistics
 mean_distance <- mean(data$Distance)
 median_distance <- median(data$Distance)
-cat("Mean distance:", mean_distance, "\n")
-cat("Median distance:", median_distance, "\n")
-```
 
+# Print res>
+> # Rename columns
+> colnames(data) <- c("Gene", "GeneStart", "Distance")
+>
+> # Compute statistics
+> mean_distance <- mean(data$Distance)
+> median_distance <- median(data$Distance)
+ce:", >
+> # Print results
+> cat("Mean distance:", mean_distance, "\n")
+Median > cat("Median distance:", median_distance, "\n")
+```
+Mean distance: 22935.87
+Median distance: 867
 ---
 
 ## **Conclusion**
