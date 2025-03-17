@@ -150,7 +150,8 @@ cat results/stomach_regulatory.elements.starts.tsv results/sigmoid_colon_regulat
 
 ### **6. Extract Gene Start Positions on Chromosome 1**
 ```bash
-awk 'BEGIN{FS=OFS="\t"} $1 == "chr1" {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ~/ATAC-seq/annotation/gene_body_coordinates_filtered.bed > resul>
+awk 'BEGIN{FS=OFS="\t"} $1 == "chr1" {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ~/ATAC-seq/annotation/gene_body_coordinates_filtered.bed > results/gene.starts.tsv
+ls results/gene.starts.tsv
 ```
 
 ### **7. Compute Distances with Python**
@@ -208,10 +209,6 @@ print("\t".join([selectedGene, str(selectedGeneStart), str(x)]))
 
 ```bash
 chmod +x ~/epigenomics_uvic/bin/get.distance.py
-```
-```bash
-awk 'BEGIN{FS=OFS="\t"} $1 == "chr1" {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ~/ATAC-seq/annotation/gene_body_coordinates_filtered.bed > results/gene.starts.tsv
-ls results/gene.starts.tsv
 ```
 ```bash
 python ~/epigenomics_uvic/bin/get.distance.py --input results/gene.starts.tsv --start 980000
