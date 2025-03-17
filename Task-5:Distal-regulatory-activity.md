@@ -220,6 +220,7 @@ python ~/epigenomics_uvic/bin/get.distance.py --input results/gene.starts.tsv --
 cat regulatory.elements.starts.tsv | while read element start; do
     python ~/epigenomics_uvic/bin/get.distance.py --input results/gene.starts.tsv --start "$start"
 done > regulatoryElements.genes.distances.tsv
+sort -u regulatoryElements.genes.distances.tsv > regulatoryElements.genes.distances.unique.tsv
 ```
 ```bash
 head regulatoryElements.genes.distances.tsv
