@@ -122,8 +122,8 @@ done
 ```
 ```bash
 mkdir -p results
-ls -lh data/bigBed_files/
-ls -lh data/bed_files/
+ls -lh data/bigBed_files/ | head -n 10
+ls -lh data/bed_files/ | head -n 10
 ```
 
 ### **4. Subtract Gene Coordinates and Identify Regulatory Elements**
@@ -147,12 +147,14 @@ done
 awk '$1 == "chr1" {print $4, $2}' results/stomach_distal_regulatory_elements.bed > results/stomach_regulatory.elements.starts.tsv
 awk '$1 == "chr1" {print $4, $2}' results/sigmoid_colon_distal_regulatory_elements.bed > results/sigmoid_colon_regulatory.elements.starts.tsv
 cat results/stomach_regulatory.elements.starts.tsv results/sigmoid_colon_regulatory.elements.starts.tsv > regulatory.elements.starts.tsv
+head regulatory.elements.starts.tsv
 ```
 
 ### **6. Extract Gene Start Positions on Chromosome 1**
 ```bash
 awk 'BEGIN{FS=OFS="\t"} $1 == "chr1" {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ~/ATAC-seq/annotation/gene_body_coordinates_filtered.bed > results/gene.starts.tsv
 ls results/gene.starts.tsv
+head results/gene.starts.tsv
 ```
 
 ### **7. Compute Distances with Python**
