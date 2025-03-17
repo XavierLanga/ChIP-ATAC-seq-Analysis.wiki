@@ -58,9 +58,16 @@
 - Ran script for all elements in `regulatory.elements.starts.tsv`.
 - Generated `regulatoryElements.genes.distances.tsv`:
   ```
-  ENSG00000187634.10  924879  107546
-  ENSG00000187583.10  966496  415
-  ENSG00000188290.10  1000172 0
+ENSG00000187634.10      924879  107546
+ENSG00000187634.10      924879  107546
+ENSG00000187634.10      924879  107546
+ENSG00000187634.10      924879  97925
+ENSG00000187634.10      924879  97925
+ENSG00000187634.10      924879  97925
+ENSG00000187634.10      924879  97925
+ENSG00000187583.10      966496  415
+ENSG00000187583.10      966496  415
+ENSG00000188290.10      1000172 0
   ```
 
 ## **Task 7: Compute Mean and Median Distances Using R**
@@ -200,6 +207,10 @@ print("\t".join([selectedGene, str(selectedGeneStart), str(x)]))
 
 ```bash
 chmod +x ~/epigenomics_uvic/bin/get.distance.py
+```
+```bash
+awk 'BEGIN{FS=OFS="\t"} $1 == "chr1" {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ~/ATAC-seq/annotation/gene_body_coordinates_filtered.bed > results/gene.starts.tsv
+ls results/gene.starts.tsv
 ```
 ```bash
 python ~/epigenomics_uvic/bin/get.distance.py --input results/gene.starts.tsv --start 980000
