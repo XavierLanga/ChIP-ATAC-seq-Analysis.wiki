@@ -182,13 +182,7 @@ Result: 4036 peaks outside gene bodies
 
 ### INTERPRETATION
 
-- The sigmoid colon has 13,609 peaks overlapping promoter regions, meaning a significant number of accessible chromatin sites are near transcription start sites.
-
-- The stomach has slightly more (13,779 peaks) intersecting promoter regions, suggesting a comparable pattern of regulatory elements in these tissues.
-
-- The number of peaks falling outside gene bodies is 4,297 for sigmoid colon and 4,036 for stomach, indicating that a portion of regulatory elements is located in intergenic or intronic regions.
-
-This suggests that while promoter accessibility is similar across tissues, there are some differences in distal regulatory elements or intergenic open chromatin regions. 
+The task describes a series of steps for performing downstream analysis on ATAC-seq data, with a focus on the intersection of ATAC-seq peaks with promoter and gene body regions. The results indicate that a significant number of peaks overlap with promoter regions, with 13,609 peaks in the sigmoid colon and 13,779 peaks in the stomach, suggesting active regulatory regions in proximity to transcription start sites. Additionally, a portion of peaks is located outside gene bodies (4,297 for sigmoid colon and 4,036 for stomach), indicating the presence of regulatory elements in intergenic or intronic regions. These findings highlight the involvement of both proximal and distal regulatory elements in gene regulation across these tissues.
 
 
 
