@@ -104,6 +104,7 @@ wget -O metadata.tsv "https://www.encodeproject.org/metadata/?type=Experiment&as
 grep "bigBed narrowPeak" metadata.tsv | grep "GRCh38" |
 awk 'BEGIN{FS=OFS="\t"}{print $1,$11,$23}' | sort -k2,2 -k3,3 -u > analyses/bigBed_peaks_ids_H3K27ac_H3K4me1.txt
 ls -lh metadata.tsv
+head -n 10 metadata.tsv
 ```
 
 ### **3. Download and Convert bigBed Files**
