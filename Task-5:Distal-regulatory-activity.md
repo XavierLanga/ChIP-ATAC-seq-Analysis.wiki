@@ -245,8 +245,8 @@ ce:", >
 > cat("Mean distance:", mean_distance, "\n")
 Median > cat("Median distance:", median_distance, "\n")
 ```
-Mean distance: 22935.87
-Median distance: 867
+* Mean distance: 22935.87
+* Median distance: 867
 ---
 
 ## **Conclusion**
