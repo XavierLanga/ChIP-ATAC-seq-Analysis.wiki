@@ -54,13 +54,12 @@ head -n 5 peaks_analysis/bigBed.peaks.ids.txt
 ### Download bigBed Files
 
 ```bash
-cut -f1 peaks_analysis/bigBed.peaks.ids.txt | while read file; do
-    wget -P bigBed_files "https://www.encodeproject.org/files/$file/@@download/$file.bigBed"
+cut -f1 peaks_analysis/bigBed.peaks.ids.txt | while read filename; do
+    if [ ! -f "bigBed_files/${filename}.bigBed" ]; then
+        wget -P bigBed_files "https://www.encodeproject.org/files/${filename}/@@download/${filename}.bigBed"
+    fi
 done
 ```
-
-### Verify Downloaded Files
-
 ```bash
 ls -lh bigBed_files
 ```
@@ -81,6 +80,10 @@ head -n 5 bed_files/ENCFF762IFP.bed
 ```
 
 ### Verify MD5 Sums
+
+```bash
+head -n 1 metadata.tsv | awk -F'\t' '{for(i=1;i<=NF;i++) print i, $i}'
+```
 
 ```bash
 awk 'BEGIN {FS="\t"; OFS="\t"} ($1!="File accession") {print $1, $116}' metadata.tsv > peaks_analysis/md5sum_reference.txt
@@ -115,11 +118,12 @@ gunzip annotations/gencode.v24.primary_assembly.annotation.gtf.gz
 awk '$3=="gene"' annotations/gencode.v24.primary_assembly.annotation.gtf | \
 grep -F "protein_coding" | \
 awk 'BEGIN {FS="\t"; OFS="\t"} {
-    if($7=="+") { start = $4 - 2000; end = $4 + 2000 }
-    else if($7=="-") { start = $5 + 2000; end = $5 - 2000 }
-    print $1, (start < 0 ? 0 : start), end, $10, 0, $7
-}' | sed 's/\"//g' | awk 'BEGIN {FS="\t"; OFS="\t"} $1!="chrM" {print $0}' \
-    > annotations/promoter_regions.bed
+    if ($7=="+") { start = $4 - 2000; end = $4 + 2000 }
+    else if ($7=="-") { start = $5 - 2000; end = $5 + 2000 } # Fix minus strand logic
+    else { start = $4 - 2000; end = $4 + 2000 }
+    if (start < 0) { start = 0 }  # Ensure no negative start positions
+    print $1, start, end, $10, 0, $7
+}' | sed 's/\"//g' | awk 'BEGIN {FS="\t"; OFS="\t"} $1 ~ /^chr[0-9XY]+$/ {print $0}' > annotations/promoter_regions.bed
 ```
 
 ### Create Gene Body Coordinates
@@ -128,8 +132,8 @@ awk 'BEGIN {FS="\t"; OFS="\t"} {
 awk '$3=="gene"' annotations/gencode.v24.primary_assembly.annotation.gtf | \
 grep -F "protein_coding" | \
 awk 'BEGIN {FS="\t"; OFS="\t"} { print $1, $4-1, $5, $10, 0, $7 }' | \
-sed 's/\"//g' | awk 'BEGIN {FS="\t"; OFS="\t"} $1!="chrM" {print $0}' \
-    > annotations/gene_body_coordinates.bed
+sed 's/\"//g' | awk 'BEGIN {FS="\t"; OFS="\t"} $1 ~ /^chr[0-9XY]+$/ {print $0}' \
+> annotations/gene_body_coordinates.bed
 ```
 
 ```bash
