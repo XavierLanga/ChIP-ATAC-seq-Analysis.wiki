@@ -4,7 +4,7 @@
 
 ## **Task 1: Create Directory Structure**
 
-- Create a folder regulatory_elements inside epigenomics_uvic. This will be the folder where you store all your subsequent results.
+- Create a folder called *regulatory_elements* inside *epigenomics_uvic*. This folder will store all subsequent results.
 
 ```bash
 mkdir -p ~/epigenomics_uvic/regulatory_elements/{analyses,data/{bigBed_files,bed_files},results}
