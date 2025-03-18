@@ -139,7 +139,7 @@ head -n 5 annotations/promoter_regions.bed
 head -n 5 annotations/gene_body_coordinates.bed
 ```
 
-### Intersection Analysis with BEDTools
+### 3. Intersection Analysis with BEDTools
 
 ```bash
 mkdir -p analyses/peaks.analysis
