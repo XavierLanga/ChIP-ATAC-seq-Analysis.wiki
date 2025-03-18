@@ -100,7 +100,7 @@ join <(sort peaks_analysis/md5sum_reference.txt) <(sort peaks_analysis/md5sum_do
 head -n 5 peaks_analysis/md5sum_comparison_results.txt
 ```
 
-## Intersection Analysis Using BEDTools
+## 3. Intersection Analysis Using BEDTools
 
 ### Generate Annotation Files. Download and Process GTF File
 
@@ -139,7 +139,7 @@ head -n 5 annotations/promoter_regions.bed
 head -n 5 annotations/gene_body_coordinates.bed
 ```
 
-### 3. Intersection Analysis with BEDTools
+### Intersection Analysis with BEDTools
 
 ```bash
 mkdir -p analyses/peaks.analysis
