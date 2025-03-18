@@ -81,6 +81,7 @@ This will generate a file containing the regulatory regions on chromosome 1 and 
 
 The next step is to identify protein-coding genes located on chromosome 1. From the gene body coordinates file, gene name and the start coordinate will be parsed. The strand orientation will be accounted for (if the gene is on the minus strand, the start is at the 3' end).
 
+```bash
 awk 'BEGIN{FS=OFS="\t"} $1 == "chr1" {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ~/ATAC-seq/annotation/gene_body_coordinates_filtered.bed > results/gene.starts.tsv
 ls results/gene.starts.tsv
 head results/gene.starts.tsv
