@@ -65,6 +65,11 @@ for tissue in stomach sigmoid_colon; do
 done
 ```
 
+```bash
+wc -l results/stomach_distal_regulatory_elements.bed
+wc -l results/sigmoid_colon_distal_regulatory_elements.bed
+```
+
 ## **Task 3: Extract Chromosome 1 Regulatory Elements**
 
 In this task, the focus is on regulatory elements located on chromosome 1. To extract the relevant regions, the previously identified regulatory elements (regulatory.elements.starts.tsv) will be filtered based on their chromosome location (chromosome 1). The regulatory region name and its start (5') coordinate will be extracted using awk, and the results will be stored in regulatory.elements.starts.tsv.
