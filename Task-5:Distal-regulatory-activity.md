@@ -69,6 +69,10 @@ done
 wc -l results/stomach_distal_regulatory_elements.bed
 wc -l results/sigmoid_colon_distal_regulatory_elements.bed
 ```
+* 15,792 candidate distal regulatory elements for stomach
+* 14,859 candidate distal regulatory elements for sigmoid colon
+
+Each line in the file corresponds to one candidate region that meets the criteria (overlap with both H3K27ac and H3K4me1 peaks).
 
 ## **Task 3: Extract Chromosome 1 Regulatory Elements**
 
