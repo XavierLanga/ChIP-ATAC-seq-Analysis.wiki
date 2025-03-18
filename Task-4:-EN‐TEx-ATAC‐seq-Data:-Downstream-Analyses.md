@@ -86,7 +86,7 @@ head -n 1 metadata.tsv | awk -F'\t' '{for(i=1;i<=NF;i++) print i, $i}'
 ```
 
 ```bash
-awk 'BEGIN {FS="\t"; OFS="\t"} ($1!="File accession") {print $1, $116}' metadata.tsv > peaks_analysis/md5sum_reference.txt
+awk 'BEGIN {FS="\t"; OFS="\t"} ($1!="File accession") {print $1, $46}' metadata.tsv > peaks_analysis/md5sum_reference.txt
 head -n 5 peaks_analysis/md5sum_reference.txt
 ```
 
