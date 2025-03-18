@@ -14,7 +14,7 @@ This document provides the command-line steps used to:
 6. Perform intersection analysis using BEDTools.
 7. Interpret the results of the intersection analysis.
 
-## Move to Folder ATAC-seq and Organize Files
+## 1. Move to Folder ATAC-seq and Organize Files
 
 * Move to the ATAC-seq directory and create folders to store bigBed data files and peak analyses. Ensure that files are structured consistently with the ChIP-seq workflow.
 
@@ -24,7 +24,7 @@ mkdir -p ATAC-seq/{bigBed_files,peaks_analysis,bed_files,annotations,analyses/pe
 cd ATAC-seq
 ```
 
-## Retrieve ATAC-seq Peaks Metadata for Stomach and Sigmoid Colon
+## 2. Retrieve ATAC-seq Peaks Metadata for Stomach and Sigmoid Colon
 
 ### Download and Filter the Metadata File
 
