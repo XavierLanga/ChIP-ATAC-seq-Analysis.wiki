@@ -31,8 +31,9 @@ cd ATAC-seq
 * Download and filter the metadata file to extract ATAC-seq peaks (bigBed narrow, pseudoreplicated peaks, GRCh38) for stomach and sigmoid colon for the same donor.
 
 ```bash
-wget -O metadata.tsv "https://www.encodeproject.org/metadata/?replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&assay_title=ATAC-seq&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach&assay_slims=DNA+accessibility&type=Experiment&files.file_type=bigBed+narrowPeak"
-head -n 5 metadata.tsv
+wget -O metadata_sigmoid.tsv "https://www.encodeproject.org/metadata/?searchTerm=sigmoid+colon&type=Experiment&assay_title=ATAC-seq&files.file_type=bigBed+narrowPeak"
+wget -O metadata_stomach.tsv "https://www.encodeproject.org/metadata/?searchTerm=stomach&type=Experiment&assay_title=ATAC-seq&files.file_type=bigBed+narrowPeak"
+cat metadata_sigmoid.tsv metadata_stomach.tsv > metadata.tsv
 ```
 ### Extract Relevant Data
 
@@ -81,7 +82,7 @@ head -n 5 bed_files/ENCFF762IFP.bed
 ### Verify MD5 Sums
 
 ```bash
-awk 'BEGIN {FS="\t"; OFS="\t"} ($1!="File accession") {print $1, $46}' metadata.tsv > peaks_analysis/md5sum_reference.txt
+awk 'BEGIN {FS="\t"; OFS="\t"} ($1!="File accession") {print $1, $116}' metadata.tsv > peaks_analysis/md5sum_reference.txt
 head -n 5 peaks_analysis/md5sum_reference.txt
 ```
 
@@ -103,7 +104,7 @@ head -n 5 peaks_analysis/md5sum_comparison_results.txt
 ### Generate Annotation Files. Download and Process GTF File
 
 ```bash
-wget -P annotations "https://www.encodeproject.org/files/gencode.v24.primary_assembly.annotation/@@download/gencode.v24.primary_assembly.annotation.gtf.gz"
+wget -P annotations "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_24/gencode.v24.primary_assembly.annotation.gtf.gz"
 gunzip annotations/gencode.v24.primary_assembly.annotation.gtf.gz
 ```
 
