@@ -104,7 +104,7 @@ head -n 5 peaks_analysis/md5sum_comparison_results.txt
 
 ```bash
 wget -P annotations "https://www.encodeproject.org/files/gencode.v24.primary_assembly.annotation/@@download/gencode.v24.primary_assembly.annotation.gtf.gz"
-gunzip annotations/gencode.v24.primary_assembly.annotation.gtf.gz`
+gunzip annotations/gencode.v24.primary_assembly.annotation.gtf.gz
 ```
 
 ### Create Promoter Regions (±2000 bp around TSS)
