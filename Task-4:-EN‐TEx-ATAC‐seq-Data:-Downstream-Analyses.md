@@ -34,6 +34,7 @@ cd ATAC-seq
 wget -O metadata_sigmoid.tsv "https://www.encodeproject.org/metadata/?searchTerm=sigmoid+colon&type=Experiment&assay_title=ATAC-seq&files.file_type=bigBed+narrowPeak"
 wget -O metadata_stomach.tsv "https://www.encodeproject.org/metadata/?searchTerm=stomach&type=Experiment&assay_title=ATAC-seq&files.file_type=bigBed+narrowPeak"
 cat metadata_sigmoid.tsv metadata_stomach.tsv > metadata.tsv
+head -n 5 metadata.tsv
 ```
 ### Extract Relevant Data
 
