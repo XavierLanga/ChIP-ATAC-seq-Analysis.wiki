@@ -114,9 +114,8 @@ awk '$3=="gene"' annotations/gencode.v24.primary_assembly.annotation.gtf | \
 grep -F "protein_coding" | \
 awk 'BEGIN {FS="\t"; OFS="\t"} {
     if($7=="+") { start = $4 - 2000; end = $4 + 2000 }
-    else if($7=="-") { start = $5 - 2000; end = $5 + 2000 }
-    else { start = $4 - 2000; end = $4 + 2000 }
-    print $1, (start<0?0:start), end, $10, 0, $7
+    else if($7=="-") { start = $5 + 2000; end = $5 - 2000 }
+    print $1, (start < 0 ? 0 : start), end, $10, 0, $7
 }' | sed 's/\"//g' | awk 'BEGIN {FS="\t"; OFS="\t"} $1!="chrM" {print $0}' \
     > annotations/promoter_regions.bed
 ```
@@ -124,6 +123,7 @@ awk 'BEGIN {FS="\t"; OFS="\t"} {
 ### Create Gene Body Coordinates
 
 ```bash
+awk '$3=="gene"' annotations/gencode.v24.primary_assembly.annotation.gtf | \
 grep -F "protein_coding" | \
 awk 'BEGIN {FS="\t"; OFS="\t"} { print $1, $4-1, $5, $10, 0, $7 }' | \
 sed 's/\"//g' | awk 'BEGIN {FS="\t"; OFS="\t"} $1!="chrM" {print $0}' \
