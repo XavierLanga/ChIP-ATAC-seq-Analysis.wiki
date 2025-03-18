@@ -193,7 +193,9 @@ sort -u regulatoryElements.genes.distances.tsv > regulatoryElements.genes.distan
 head regulatoryElements.genes.distances.tsv
 ```
 This generates a file where each line contains the closest gene, its start coordinate, and the distance from the regulatory element. 
+
 *Expected output:*
+```bash
 ENSG00000187634.10      924879  107546
 ENSG00000187634.10      924879  107546
 ENSG00000187634.10      924879  107546
@@ -204,6 +206,7 @@ ENSG00000187634.10      924879  97925
 ENSG00000187583.10      966496  415
 ENSG00000187583.10      966496  415
 ENSG00000188290.10      1000172 0
+```
 
 ## **Task 7: Compute Mean and Median of Distances in R**
 Read the distances file into R, rename the columns, and compute the mean and median distances:
